@@ -1,0 +1,54 @@
+<div class="container">
+  <h2>AI Resume Enhancer</h2>
+
+  <form (ngSubmit)="submit()" enctype="multipart/form-data">
+
+    <!-- Resume Upload -->
+    <label>Upload Resume (PDF or DOCX)</label>
+    <input 
+      type="file"
+      accept=".pdf,.doc,.docx"
+      (change)="onFileSelected($event)"
+      required
+    />
+
+    <!-- Job Description -->
+    <label>Job Description</label>
+    <textarea
+      [(ngModel)]="jobDescription"
+      name="jobDescription"
+      placeholder="Paste the job description here..."
+      required>
+    </textarea>
+
+    <!-- Additional Instructions -->
+    <label>Additional Instructions (optional)</label>
+    <textarea
+      [(ngModel)]="prompt"
+      name="prompt"
+      placeholder="E.g. Improve bullet points, make resume ATS-friendly...">
+    </textarea>
+
+    <!-- Theme Selector -->
+    <label>Select Resume Template</label>
+    <select [(ngModel)]="theme" name="theme">
+      <option *ngFor="let t of themes" [value]="t">{{ t | titlecase }}</option>
+    </select>
+
+    <!-- Submit Button -->
+    <button type="submit">
+      {{ isLoading ? 'Generating… Please wait' : 'Generate Resume' }}
+    </button>
+  </form>
+
+  <!-- Loading Indicator -->
+  <div *ngIf="isLoading" class="loading">
+    <p>⏳ Processing your resume… This may take a few seconds.</p>
+  </div>
+
+  <!-- Download Block -->
+  <div *ngIf="downloadUrl && !isLoading" class="download-block">
+    <h3>Your resume ({{ theme | titlecase }} template) is ready!</h3>
+    <a [href]="downloadUrl" download="Resume.pdf">⬇ Download Resume</a>
+  </div>
+</div>
